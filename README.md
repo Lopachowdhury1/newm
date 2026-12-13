@@ -371,3 +371,94 @@ o	Sent Items-e click kore Jean je confidential spreadsheet-ta attacker-ke pathiy
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.# Assignment-5 (Static Malware Analysis: PEiD, PEStudio & Bintext String Extraction)
+
+##  Open Firefox & Download a Sample  ##
+
+•	Type firefox & and press Enter to open the browser.
+
+•	Go to bazaar.abuse.ch (MalwareBazaar) → click MalwareBazaar Database → search tag:exe and download any small Windows .exe sample (under 1–2 MB works fastest). 
+
+3. Extract the .zip File
+4. 
+
+Run
+
+cd malware
+
+ls
+
+sha256sum malware2.exe
+
+#paste that SHA-256 hash into virustotal.com and take Screenshot 1 showing the malware detection results.
+
+#Switch to Host-Only
+
+## VM win 10 ##
+
+##2.Disable Windows Defender Temporarily:2 min.
+
+Inside your isolated Windows 10 VM, click the Start menu, search for Windows Security, and open Virus & threat protection → Manage settings. Turn Real-time protection to Off s
+
+•  Transfer malware2.exe to Windows 10 VM
+
+•	Move malware2.exe into a folder on your isolated Windows 10 VM (for example, Desktop\Lab5\malware2.exe).
+
+
+•	##Transfer malware2.exe to Windows 10 VM
+
+•	https://bazaar.abuse.ch/download/ce9e0fe2936ce20a274eb7b4dcd3f94cbd2fc68f60907d6b2fe1d4d5e2f329b6/
+
+•	
+•	download—extracts—change name malware2
+
+
+Download •  PEiD, •  PEStudio, Bintext
+
+#Switch to Host-Only
+
+
+
+•  PEiD (Windows 10 VM — Screenshot 2)
+
+•	Open PEiD.exe → click ... → select malware2.exe → check the bottom box for the packer or compiler name → take Screenshot 2.
+
+•  PEStudio (Windows 10 VM — Screenshot 3)
+
+•	Open pestudio.exe → click File → Open → select malware2.exe.
+
+•	View the MD5, SHA1, SHA256 hashes, file size, entropy, file signature, target CPU/subsystem, and compiler timestamp → take Screenshot 3.
+
+•  Bintext (Windows 10 VM — Screenshot 4)
+
+•	Open Bintext.exe → click Browse → select malware2.exe → click Go to display the extracted ASCII and Unicode strings → take Screenshot 4.
+
+#complete
+
+
+
+
