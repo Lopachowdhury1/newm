@@ -1,0 +1,138 @@
+# # DOWNLOAD problems 
+
+
+
+sudo find / -name "*.zip" -exec cp {} /home/remnux/Downloads/ \; 2>/dev/null
+
+
+sudo chown -R remnux:remnux /home/remnux/Downloads
+
+ls -lh /home/remnux/Downloads
+
+sudo snap connect firefox:home
+
+
+# System Update and Browser Installation
+
+
+sudo apt update
+
+sudo apt upgrade -y
+
+sudo apt install firefox -y
+
+
+# Create Workspace and Download Malware
+
+
+mkdir -p ~/malware && cd ~/malware
+
+
+** Open Firefox,--MalwareBazaar ---download malware, copy it to malware folder and extract it ---password infected—rename the malware to malware.exe **
+
+
+# Run 
+
+sha256sum malware.exe
+
+md5sum malware.exe
+
+file malware.exe
+
+strings malware.exe | head -n 30
+
+strings -el malware.exe | head -n 30
+
+peframe malware.exe
+
+die malware.exe
+
+floss malware.exe | less
+
+#or
+
+floss --only static -- malware.exe | head -n 30
+
+#then press q
+
+capa malware.exe
+
+
+# or
+
+binwalk --run-as=root -e malware.exe
+
+ls -lh _malware.exe.extracted/
+
+capa _malware.exe.extracted/*.dll
+
+
+# YARA Rule
+
+nano rules.yar
+
+rule SimpleTestRule
+
+{
+    meta:
+        author = "Lopa Chowdhury"
+        description = "Simple test rule to detect Windows PE headers"
+    strings:
+        $mz = "MZ"
+    condition:
+        $mz at 0
+}
+
+cat rules.yar
+
+ls -l rules.yar
+
+yara rules.yar malware.exe
+
+
+sudo inetsim
+
+
+# Key Findings from the New Sample (To Present to Your Instructo
+
+•  1. File Identity (sha256sum, md5sum, file):
+
+•	SHA-256: e80b644f744b53cf3ba9f0aa0370a6a2f39f9458c2424ef71d1200f5040b085f
+
+•	MD5: 7a06e19ddfd4861bcadb538561cd7a9a
+
+•	Type: 64-bit Windows GUI executable (PE32+, 9 sections, 9.53 MiB).
+
+•  2. Structure & Metadata (die, peframe, floss):
+
+•	.NET single-file binary compiled with Microsoft Visual C/C++ (Visual Studio 2022), bundling a signed 64-bit PE DLL resource.
+
+•	Uses spoofed metadata (UkrainianQueens.dll) and contains 130,646 ASCII strings (including .NET runtime libraries and KERNEL32.DLL).
+
+•  3. Anti-Analysis & Suspicious APIs (peframe):
+
+•	Anti-Debug: IsDebuggerPresent, OutputDebugStringA/W, and RaiseException to detect debugging/analysis environments.
+
+•	System Activity: Process injection (migrate apc), privilege escalation (escalate priv), Windows registry modification (win registry), and MD5/SHA1/CRC32 constants.
+
+•  4. Inner Payload Capabilities (dd + capa payload.dll):
+
+•	Extracted the embedded payload.dll (1.3 MiB, SHA-256: ad68488b04db1d0a1016da1a9ba55313cf063c083b63a824426402cd22971df6).
+
+•	MITRE ATT&CK: Obfuscation via XOR encoding & RC4 encryption (T1027), System Information Discovery (T1082), and runtime API resolution (T1129), alongside HTTP communication and file read/write capabilities.
+
+•  5. Detection & Containment (yara, inetsim):
+
+•	YARA: Detected the Windows "MZ" PE header with custom rule SimpleTestRule (SimpleTestRule malware.exe).
+
+•	Network Simulation: Isolated network activity by running fake HTTP (80), HTTPS (443), FTP (21), and SMTP (25) services on 127.0.0.1 via INetSim
+
+
+This is a 64-bit Windows .NET malware that hides itself using anti-debugging and XOR/RC4 encryption to steal system information and files over HTTP, which we successfully detected with a custom YARA rule and safely isolated using INetSim.
+
+
+
+
+
+#
+
