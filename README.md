@@ -395,7 +395,7 @@ o	Sent Items-e click kore Jean je confidential spreadsheet-ta attacker-ke pathiy
 
 
 
-.# Assignment-5 (Static Malware Analysis: PEiD, PEStudio & Bintext String Extraction)
+## Assignment-5 (Static Malware Analysis: PEiD, PEStudio & Bintext String Extraction)
 
 ##  Open Firefox & Download a Sample  ##
 
