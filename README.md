@@ -1,3 +1,9 @@
+## Setting Up the Malware Analysis Environment: REMnux, SIFT Workstation & INetSim ##
+
+
+
+
+
 # # DOWNLOAD problems 
 
 
@@ -458,6 +464,131 @@ Download •  PEiD, •  PEStudio, Bintext
 •	Open Bintext.exe → click Browse → select malware2.exe → click Go to display the extracted ASCII and Unicode strings → take Screenshot 4.
 
 #complete
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Assignment-8(a): Memory Forensics in REMnux using Volatility 3
+
+## 1.Open the REMnux Terminal: ##
+
+Boot into your REMnux VM and press Ctrl + Alt + T (or click the black >_ terminal icon on the bottom bar).
+
+Verification: A terminal prompt (remnux@remnux:~$) opens on your screen.
+
+## 2.Check Volatility 3 & Prepare Your Downloads Folder: ##
+
+Verify that Volatility 3 (vol) is already installed in REMnux and switch to your ~/Downloads folder:
+
+Bash
+
+cd ~/Downloads
+
+vol -h | head -n 20
+
+(Note: If vol says command not found, run the manual setup from your notebook: 
+git clone https://github.com/volatilityfoundation/volatility3.git
+
+cd volatility3
+
+python3 -m venv venv && . venv/bin/activate
+
+pip install -e ".[dev]"
+
+1. Download & Extract the Memory Dump
+2. 
+Open Firefox (firefox &), go to digitalcorpora.org, search pat-2009-12-10, open the M57-Patents page,
+
+In Firefox, click that blue link at the top: 
+
+[https://downloads.digitalcorpora.org/corpora/scenarios/2009-m57-patents/]
+
+(https://downloads.digitalcorpora.org/corpora/scenarios/2009-m57-patents/)
+
+Click the ram/ folder.
+
+ and download pat-2009-12-10.mddramimage.zip
+ 
+## THEN ##
+
+cd ~/Downloads/volatility3
+
+source venv/bin/activate
+
+
+## 1. Move & Unzip the Downloaded File ##
+
+Bash
+
+mv ~/snap/firefox/common/Downloads/pat-2009-12-10* ~/Downloads/ 2>/dev/null
+
+cd ~/Downloads
+
+unzip -o pat-2009-12-10*.zip
+
+ls -lh
+
+## 2. Activate (venv) & Run All Assignment ##
+
+cd ~/Downloads/volatility3
+
+source venv/bin/activate
+
+## 1. Volatility 3 Help Banner (Screenshot 1): ##
+
+Bash
+
+python3 vol.py -h | head -n 25
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.info
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.pslist
+
+## 3. Scan for Suspicious DLLs & Memory Injections (Screenshot 4) ##
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.dlllist | grep -i "avgrsstx.dll"
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.malfind | head -n 45
+
+
+## 1. Capture windows.info (OS & Kernel Info — Screenshot 2) ##
+
+##Identify OS & Kernel Details:
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.info
+
+##List Active Processes:
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.pslist
+
+##Scan for Suspicious DLLs & Injected Memory Regions:
+
+
+
+python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.dlllist | grep -i "avgrsstx.dll"
+
+
 
 
 
