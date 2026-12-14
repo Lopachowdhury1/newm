@@ -593,3 +593,95 @@ python3 vol.py -f /home/remnux/Downloads/pat-2009-12-10.mddramimage windows.dlll
 
 
 
+
+
+
+
+
+
+
+
+
+
+## Assignment8(b): Network Forensics with Wireshark
+
+mkdir -p ~/netforensics && cd ~/netforensics
+
+
+1. Clean Up the Empty File & Fetch the Exact .pcap.zip Link
+   
+## Run these commands in your ~/netforensics terminal: ##
+
+Bash
+
+cd ~/netforensics
+
+rm -f 2023-03-02-IcedID-infection-traffic.pcap.zip
+
+curl -s https://www.malware-traffic-analysis.net/2023/03/02/index.html | grep -oE '2023-03-02[^"]*\.pcap\.zip' | head -n 1
+
+
+## 1. Download & Extract the PCAP File ##
+
+cd ~/netforensics
+
+wget https://www.malware-traffic-analysis.net/2023/03/02/2023-03-02-RigEK-to-malware-loader-to-Redline-Stealer.pcap.zip
+7z x 2023-03-02-RigEK-to-malware-loader-to-Redline-Stealer.pcap.zip -pinfected_20230302
+ls -lh
+
+
+## 2. Run tcpdump Packet Filtering Commands Screenshot 1 ##
+
+tcpdump -nn -r *.pcap -c 15
+
+tcpdump -r *.pcap port 80 | wc -l
+
+tcpdump -nn -r *.pcap port 80 and host 10.3.2.101 | grep -E "GET|POST"
+
+## 3. Export the Dropped ##
+
+mkdir -p ~/netforensics/evidence
+
+wireshark *.pcap &
+
+1.	In Wireshark, type http in the top display filter bar and press Enter to see the HTTP/1.1 traffic transferring the executable.
+   
+3.	Click File → Export Objects → HTTP... in the top menu.
+   
+5.	Click Save All, select /home/remnux/netforensics/evidence, and save the exported files (including putingods.exe).
+   
+•	Capture Screenshot 2 showing the Wireshark HTTP Object List with the .exe payload.
+
+
+Bash
+
+cd ~/netforensics/evidence
+
+ls -lh
+
+
+# 4. Static Malware Analysis #
+
+Bash
+
+cd ~/netforensics/evidence
+
+ls -lh
+
+sha256sum *.exe
+
+md5sum *.exe
+
+file *.exe
+
+floss --only static -- *.exe | head -n 35
+
+capa *.exe
+
+##putingods.exe (SHA-256: 0795128a...) is a 32-bit Windows .NET executable containing 7,752 static strings. It evades analysis by detecting debuggers and VMs (QEMU), hides its payload via Base64/AES/MD5 encryption with reflective memory loading, and scans local files and directories.
+
+
+
+
+
+
