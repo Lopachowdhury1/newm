@@ -37,3 +37,67 @@ autopsy –nosplash
 • Click Next > at the bottom of this window.
 
 • On the Optional Information screen, leave the boxes blank (or enter 002 for Case Number) and click Finish.
+
+2. Load the Forensic Disk Image (.E01)
+nps-2009-canon2-gen6.E01Download it from digital corpora and paste it root folder
+##Add Data Source window → click Next.
+
+• Select Type of Data Source → click Disk Image or VM File → click Next.
+
+• Path → click Browse → open /root/forensics/ (or /home/remnux/ if using Snap) → select nps-2009-canon2-gen6.E01 → click Open → click Next
+
+##Important Snap Tip: Because your Autopsy is running from Snap, if /root/forensics/ does not show up in the Browse window, run this one command in your terminal to place the file directly into your Autopsy Desktop folder, then select it from Desktop in Browse:)
+
+cp /root/forensics/nps-2009-canon2-gen6.E01 /root/snap/autopsy/common/Desktop/
+
+.# Start the Scan
+
+• Configure Ingest Modules → keep default checkboxes selected → click Next → click Finish.
+
+• Bottom-right corner → wait 10–20 seconds until the loading bar reaches 100%.
+
+Terminal-e niche dewa duto command copy-paste kore Enter dao:
+Bash
+
+sudo cp -r /root/snap/autopsy/common/Desktop/Lab02/Reports /home/remnux/Desktop/
+
+sudo chown -R remnux:remnux /home/remnux/Desktop/Reports
+
+##Root pass—malware
+
+complete
+##1. Hash Verification (Verify result: Match) — Windows FTK Imager-e
+
+• Kothay click korbe: FTK Imager open kore File → Add Evidence Item → Image File select kore nps-2009-canon2-gen6.E01 load koro → Bam pasher panel-e image-tar upor Right-Click → Verify Drive/Image dao.
+
+• Ki dekhabe: Screen-e MD5 ar SHA1 Hash-er pashe Verify result: Match lekha-ta sir-ke dekhao ebong ekta Screenshot nao.
+
+##2. Partition o File System (vol2 / DOS FAT16) — Autopsy-te
+
+• Kothay click korbe: Autopsy-r bam pashe Directory Tree-te Data Sources → nps-2009-canon2-gen6.E01 expand koro.
+
+• Ki dekhabe: Bam pashe vol2 (DOS FAT16) ebong top-right table-e Size (Bytes): 31129600 o Sector Size: 512 dekhao.
+
+##3. Active Files (100CANON-er 38-ta Chobi) — Autopsy-te
+
+• Kothay click korbe: Bam pashe vol2 → DCIM (4) → 100CANON (38)-e click koro → Top-right table theke jekono ekta .JPG chobi-te click koro → Niche Data Content panel-e Application tab-e click koro.
+
+• Ki dekhabe: Bam pashe folder tree, upore 38-ta file-er list, ar niche chobi-tar preview dekhiye ekta Screenshot nao.
+
+##4. Deleted Files Recovery — Autopsy-te
+
+• Kothay click korbe: Bam pasher Directory Tree-te niche File Views → Deleted Files-e click koro → Top-right table theke lal X icon dewa jekono file-e click koro.
+
+• Ki dekhabe: Delete hoye jawa file-er list ebong niche tar recovered preview/data dekhiye ekta Screenshot nao.
+
+##5. Camera Metadata & Timestamps (EXIF Info) — Autopsy-te
+
+• Kothay click korbe: Jekono ekta .JPG chobi select kora obosthay niche Data Content panel-e File Metadata tab-e click koro (camera model dekhte chaile bam pashe Data Artifacts → EXIF Metadata-teo click korte paro).
+
+• Ki dekhabe: Niche table-e chobi tolar Date/Time (Timestamps), MD5 Hash, ebong Camera Model (Canon) sir-ke dekhao.
+
+##6. Final HTML Report — Autopsy-te
+
+• Kothay click korbe: Bam pashe ekdom niche Reports-e click koro → Generate Report → HTML Report select kore Next → Finish dao → Pop-up link (ba bam pashe Reports → HTML Report)-e double-click koro.
+
+• Ki dekhabe: Browser-e report open hole tar ekta Screenshot nao.
