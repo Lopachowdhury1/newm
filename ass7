@@ -1,0 +1,66 @@
+## Assignment 4 — Dynamic Analysis: Malware Debugging Fundamentals (x64dbg) & Memory Acquisition
+Windows vm download --------x64dbg
+
+
+Phase 1: Network Setup & Packet Capture
+
+## Set Both VMs remnux and win to Host-Only Network ##
+
+
+•  ## Step 1 — Check VM Network & IP Addresses:
+
+•	Set both Windows VM and REMnux VM network adapters to Host-Only.
+
+•	Run ipconfig in Windows CMD and ip -br addr in REMnux Terminal to record both IPs.
+
+# •  Step 2 — Enable Windows Kernel Debugging (bcdedit):
+
+•	(Optional if UEFI Secure Boot is active: disable it via Troubleshoot → Advanced options → UEFI Firmware Settings → Restart.)
+•	
+•	Open Windows CMD as Administrator (C:\Windows\System32) and run:
+DOS
+bcdedit /debug on
+bcdedit /enum
+
+
+Step 3 — Start Network Packet Capture on REMnux
+•	sudo tcpdump -i eth0 host 192.168.217.135 -w ~/dynamic_capture.pcap
+If not work
+
+•	sudo tcpdump -i any host 192.168.217.135 -w ~/dynamic_capture.pcap
+1.	Leave this terminal running in the background while you execute and debug the sample on Windows.
+Phase 4: Debug the Malware Sample in x64dbg (Windows VM)
+1.	Extract the Sample: On your Windows VM, download a sample .zip from MalwareBazaar (bazaar.abuse.ch) and extract it using 7-Zip → Extract Here with password infected.
+2.	Open in x64dbg:
+o	Launch x64dbg.exe (inside C:\x64dbg\release\x64\ for 64-bit .exe, or release\x32\x32dbg.exe for 32-bit .exe).
+o	Click File → Open (F3) and select your extracted .exe sample (use File → Change Command Line if additional arguments are needed).
+3.	Move to the Sample's Code Module:
+o	Click the CPU tab and press F9 (Run) once to pass the initial Windows ntdll.dll system breakpoint so the title bar shows Module: <sample>.exe.
+4.	Open malware2.exe in the CPU Window:
+o	Double-click directly on malware2.exe (the highlighted top row in your screenshot). 
+image_c233ff.png
+o	This will automatically switch you back to the CPU tab inside malware2.exe's own assembly code.
+5.	Open Import Address Table (Intermodular calls) & Set a Breakpoint (F2) — Screenshot 1:
+o	Right-click anywhere inside the main assembly code pane in the CPU tab.
+o	Click Search for → Current Module → Intermodular calls.
+o	Hover your mouse over a jmp instruction to see the function preview popup.
+o	Right-click any Windows API function in the list (such as CreateFileW, VirtualAlloc, RegSetValueExA, or InternetOpenA) and click Toggle Breakpoint (or press F2) so the row turns red.
+o	Take Screenshot 1 of this list.
+o	
+6.	Run & Inspect Live Registers — Screenshot 2:
+o	Click the blue Run arrow icon (➔ / F9) on the top toolbar so malware2.exe runs until it stops at your red breakpoint, then press F8 (Step Over) 2–3 times.
+o	Take Screenshot 2 showing the paused instruction and live updated values in the Registers pane (RAX, RCX, RDX, RIP) on the right.
+o	
+7.	Finish Wireshark (REMnux) & RAM Dump (Windows) — Screenshots 3 & 4:
+o	REMnux: Switch to your REMnux terminal, press Ctrl + C to stop tcpdump, and open ~/dynamic_capture.pcap in Wireshark → File → Open (Screenshot 3).
+o	Windows: Open FTK Imager → File → Capture Memory... → save memdump.mem to C:\MemoryDump, then run dir C:\MemoryDump in cmd (Screenshot 4).
+•          Windows VM-এ FTK Imager (বা DumpIt) দিয়ে RAM ক্যাপচার করো:
+ FTK Imager ব্যবহার করলে: Windows VM-এ FTK Imager খুলে File → Capture Memory... ক্লিক করো → Destination folder হিসেবে C:\MemoryDump (বা C:\) এবং file name memdump.mem দিয়ে Capture Memory চাপো (শেষ হলে Memory capture finished successfully দেখাবে)।
+•	DumpIt ব্যবহার করলে: DumpIt.exe-তে Right-Click → Run as Administrator দিয়ে y চাপো (শেষ হলে Success দেখাবে)।
+•	•  উনলোড করা DumpIt.exe ফাইলটি C:\MemoryDump ফোল্ডারের ভেতরে রাখো।
+•	•  ফাইলটির ওপর Right-Click → Run as Administrator ক্লিক করো।
+•	•  কালো কমান্ড উইন্ডো খুললে কিবোর্ডে y লিখে Enter চাপো।
+•	•  ১০০% শেষ হলে Success দেখাবে এবং ওই ফোল্ডারেই .raw বা .dmp নামে RAM ফাইল সেভ হয়ে যাবে।
+•	•  এরপর CMD-তে গিয়ে dir C:\MemoryDump চালালে সেভ হওয়া ফাইলটি দেখাবে—ওই স্ক্রিনের Screenshot নিয়ে নাও!
+cd C:\MemoryDump
+dir
