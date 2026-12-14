@@ -1,0 +1,33 @@
+## Assignment 4: File Recovery, Browser Artifacts & Windows Registry Analysis
+Prerequisite: Download the Dataset on REMnux
+1.	Open Firefox on your REMnux VM, go to Digital Corpora (digitalcorpora.org), search for 2012 National Gallery DC (under Recent / Scenarios), and download tracy-phone-2012-07-15-final.E01. 
+2.	Move the .E01 file into the folder your Snap Autopsy can read:
+sudo mv ~/snap/firefox/common/Downloads/tracy-phone*.E01 /root/snap/autopsy/common/Desktop/
+
+tep 1 & 2: Open Autopsy and Create a New Case
+1.	Launch Autopsy from your REMnux terminal:
+Bash
+sudo autopsy --nosplash
+2.	Click New Case → enter Case Name (for example, Assignment4_NGDC) → click Next → enter optional Case Number (004) → click Finish. Verification: The Add Data Source wizard opens automatically. 
+
+Step 3 & 4: Add the Disk Image and Start Analysis
+1.	In Add Data Source, select Disk Image or VM File and click Next. 
+2.	Click Browse, select tracy-phone-2012-07-15-final.E01, and click Next. 
+3.	Under Configure Ingest Modules, keep Recent Activity, EXIF Parser, Extension Mismatch Detector, and iOS Analyzer (iLEAPP) checked (leave Plaso unchecked so it does not throw a Windows-only error on Linux), then click Next → Finish. Verification: The progress bar in the bottom-right corner reaches 100% and populates Data Sources and Data Artifacts in the left Directory Tree.
+
+Step 5: Recover Files, Browser Artifacts & System/Registry Info (Take Screenshots)
+Expand the left Directory Tree in Autopsy to locate and screenshot the exact evidence shown in your case study PDF:
+•	1. Deleted & Recovered Files (Stolen Stamp Photos):
+o	Go to File Views → Deleted Files and Data Sources → tracy-phone-2012-07-15-final.E01 → vol5 → mobile → Media → DCIM → 100APPLE to recover the stamp photos (IMG_0049.JPG through IMG_0070.JPG).
+o	Click Data Artifacts → EXIF Metadata (33) to verify the GPS coordinates proving Tracy photographed the rare stamps inside the National Gallery before the heist (capture Screenshot 1).
+
+•	2. Browser Artifacts (Web History, Cookies & Categories):
+o	Expand Data Artifacts → Web History, Web Cookies (60), and Web Categories (3) to uncover Tracy's Safari cache search for "Financial Aid" (proving her financial motive) and Google+ notifications from Carry (capture Screenshot 2).
+
+•	3. Suspicious Items & System Configuration History:
+o	Expand Data Artifacts → Operating System Information (1), Encryption Detected (1), and Extension Mismatch Detected (1) to verify device details (iPhone 3G, OS 4.2.1, host name Tracy Sumtwelve's iPhone, serial 86004482Y7H, IMEI 012021003735398). 
+Verification: Your screenshots clearly display recovered image files, Safari browser artifacts/cookies, and device/OS metadata in Autopsy.
+Step 6: Generate the Final HTML Report
+1.	Scroll to the bottom of the left Directory Tree, click Reports (or click Tools → Generate Report in the top menu), and select HTML Report. 
+2.	Click Next, keep All Results selected, and click Finish. 
+3.	Click the generated HTML Report link (or double-click HTML Report under Reports in the left tree) to open it in your browser and capture your final screenshot matching the report pages in your case study PDF. Verification: The browser displays the Autopsy Forensic Report with Case Summary and Data Source Usage sections. 
