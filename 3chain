@@ -1,0 +1,61 @@
+Assignment 2: Digital Evidence Collection, Chain of Custody, Basic Autopsy Investigation **
+Method 2: Shortcut Method
+apt update && apt install -y snapd
+
+systemctl enable --now snapd.socket
+
+snap install autopsy
+
+snap connect autopsy:home
+
+snap connect autopsy:removable-media
+
+cp /root/forensics/nps-2009-canon2-gen6.E01 /home/remnux/
+
+autopsy –nosplash
+
+Download Both Split Image Files
+• Download Files: Download both nps-2008-jean.E01 and nps-2008-jean.E02 from Digital Corpora.
+
+• Same Folder: Save both files inside the exact same folder (e.g., Desktop\Assignment2_Jean).
+
+• Load Rule: Always select only nps-2008-jean.E01 in FTK Imager or Autopsy (.E02 loads automatically).
+
+1. Autopsy-te nps-2008-jean.E01 Load Kora
+• Copy Files: nps-2008-jean.E01 ebong nps-2008-jean.E02 dutoi REMnux-er /root/snap/autopsy/common/Desktop/ folder-e rakho.
+
+• Create Case: Terminal-e sudo autopsy --nosplash (password: malware) run kore New Case (Assignment02) → Add Data Source → Disk Image or VM File → nps-2008-jean.E01 select koro.
+
+• Run Email Parser: Configure Ingest Modules-e অবশ্যই Email Parser tick rekhe Next → Finish 2. Spreadsheet Metadata Check (Screenshot 2)
+
+• Open Jean's Folder: Bam pasher Directory Tree-te expand koro: Data Sources → nps-2008-jean.E01 → Documents and Settings → Jean → Desktop (ba My Documents).
+
+• Verify Author: Leaked spreadsheet file-tate (m57biz.xls) click kore niche File Metadata tab open koro → author "Alison" (2 months earlier) dekhiye Screenshot 2 nao.
+
+৪-ta step follow koro:
+• 1. Email Messages Open Koro:
+
+o Bam pasher Directory Tree-te Data Artifacts → Email Messages expand kore Inbox-e click koro.
+
+o (Othoba uporer toolbar-e Communications button-e click kore jean@m57.biz select korleo shob email ekshathe ashbe।)
+
+• 2. Phishing Email Select Koro:
+
+o Top-right table theke jean@m57.biz-e asha urgent "background check" subject-er email-tate click koro.
+
+• 3. Headers Tab Check Koro (Screenshot):
+
+o Niche Data Content panel-e Headers tab-e click koro ebong ei ৩-ta evidence dekhiye Screenshot nao:
+
+ From: Spoofed @m57.biz address
+
+ Return-Path: tuckgorge@hotmail.com / tuckgorge@gmail.com
+
+ Received: from xy.dreamhostps ebong IP 208.97.132.81
+
+• 4. Sent Items & Warning Email Dekho:
+
+o Sent Items-e click kore Jean je confidential spreadsheet-ta attacker-ke pathiyechilo sheta dekho, ar Inbox-e real Alison-er warning email-ta check koro
+
+Final HTML Report Generate (Screenshot 4)
+• Bam pashe ekdom niche Reports → Generate Report → HTML Report → Next → Finish click koro → browser-e report open hole Screenshot 4 nao.
