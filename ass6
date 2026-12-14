@@ -1,0 +1,68 @@
+What You Need (Downloads)
+No extra software required: diec, peframe, floss, Ghidra, sha256sum, and strings are pre-installed inside the REMnux VM.
+
+Only 1 small .exe sample: Download one Windows .exe malware sample smaller than 1 MB from MalwareBazaar (bazaar.abuse.ch).
+
+Step 1: Download & Extract the Sample (REMnux Terminal)
+Download: Open Firefox in REMnux → go to [https://bazaar.abuse.ch](https://bazaar.abuse.ch) → click Browse → search file_type:exe → download a sample smaller than 1 MB.
+
+Extract (Password: infected): Run these commands in your terminal:
+
+Bash
+mkdir -p ~/malware && cd ~/malware
+sudo find / -name "*.zip" -exec mv {} ~/malware/ \; 2>/dev/null
+7z x *.zip -pinfected
+mv *.exe lab6_sample.exe
+Verification: Run ls -lh to confirm lab6_sample.exe is in the folder, then switch your VM network adapter to Host-Only.
+
+Step 2: Obfuscation & Packer Detection (Screenshot 1)
+Check Packer & Entropy (diec):
+
+Bash
+diec lab6_sample.exe
+(If UPX packer is detected, unpack it first using upx -d lab6_sample.exe -o unpacked.exe.)
+
+Check Suspicious Headers & Crypto Signatures (peframe):
+
+Bash
+peframe lab6_sample.exe
+Extract Hidden/Obfuscated Strings (floss):
+
+Bash
+floss --only decoded stack tight lab6_sample.exe
+Verification (Screenshot 1): Capture a screenshot showing the diec, peframe, and floss outputs in your terminal.
+
+Step 3: Reverse Engineering with Ghidra (Screenshot 2)
+Launch Ghidra & Create a Project:
+
+Run ghidra & in the terminal and press Enter.
+
+Click File → New Project → Non-Shared Project → Next → set Directory to /home/remnux/malware and Project Name to Lab6_Ghidra → click Finish.
+
+Import & Auto-Analyze the File:
+
+Click File → Import File... → select lab6_sample.exe → click OK.
+
+Double-click lab6_sample.exe in the project window → when prompted "Would you like to analyze it now?", click Yes → Analyze (wait until the bottom-right progress bar reaches 100%).
+
+Inspect Code & APIs:
+
+In the left Symbol Tree → Functions → entry (or main), inspect Assembly (Listing) in the center and C code (Decompile) on the right.
+
+Expand Symbol Tree → Imports on the left to inspect imported Windows APIs (VirtualAlloc, InternetOpenA, RegSetValueExA, etc.).
+
+Click Window → Defined Strings in the top menu to view embedded strings.
+
+Verification (Screenshot 2): Capture a screenshot showing the Assembly (Listing), Decompiled C code (Decompile), and Symbol Tree together.
+
+Step 4: IOC Extraction (Screenshot 3)
+Extract File Hashes (MD5 & SHA-256):
+
+Bash
+sha256sum lab6_sample.exe
+md5sum lab6_sample.exe
+Extract URLs, IPs & Registry Paths:
+
+Bash
+strings -n 6 lab6_sample.exe | grep -E "https?://|([0-9]{1,3}\.){3}[0-9]{1,3}|HKEY_|SOFTWARE\\\\|\.dll|\.exe" | sort -u | head -n 40
+Verification (Screenshot 3): Capture a screenshot showing the file hashes and extracted URL/IP/Registry IOC list in your terminal to complete the lab.
