@@ -1,0 +1,39 @@
+Sl. No. 3: Forensic Acquisition: FTK Imager, Creating Forensic Images & Hash Verification
+Part 1: Windows-e FTK Imager (Jodi Ekhono Baki Thake)
+Windows PC-browser open Google-e Exterro FTK Imager free download
+
+Installed FTK Imager open koro → File → Create Disk Image click koro.
+
+Physical Drive (choto pen drive thakle) ba Contents of a Folder (Desktop-e ekta choto folder baniye) select koro → Next → drive/folder select kore Finish.
+
+Add → E01 → Next → Case/Evidence number-e 001 likhe Next → save location (Desktop) o filename (test_image) diye Finish → Start click koro.
+
+Kaj shesh hole Verify Drive/Image click kore MD5 ar SHA1 hash-er pashe Verify result: Match lekha-tar ekta screenshot tule nao.
+
+REMnux VM-e Autopsy Install
+Method 2: Shortcut Method
+apt update && apt install -y snapd
+
+systemctl enable --now snapd.socket
+
+snap install autopsy
+
+snap connect autopsy:home
+
+snap connect autopsy:removable-media
+
+cp /root/forensics/nps-2009-canon2-gen6.E01 /home/remnux/
+
+autopsy –nosplash
+
+1. Open Autopsy & Create a New Case
+• REMnux Terminal → type autopsy (or autopsy --nosplash) → press Enter.
+
+• Welcome Window → click New Case.
+
+• Case Name → type Lab02 → click Next → click Finish.
+
+1. Finish Creating the Case
+• Click Next > at the bottom of this window.
+
+• On the Optional Information screen, leave the boxes blank (or enter 002 for Case Number) and click Finish.
